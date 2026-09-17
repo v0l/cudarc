@@ -89,16 +89,9 @@ fn main() {
     panic!("Both `dynamic-linking` and `static-linking` features are active, this is a bug");
     #[cfg(all(feature = "dynamic-loading", feature = "static-linking"))]
     panic!("Both `dynamic-loading` and `static-linking` features are active, this is a bug");
-    #[cfg(all(feature = "dynamic-loading", feature = "dynamic-linking"))]
-    panic!("Both `dynamic-loading` and `dynamic-linking` features are active, this is a bug");
-
     #[cfg(all(
         feature = "fallback-dynamic-loading",
-        not(any(
-            feature = "dynamic-loading",
-            feature = "dynamic-linking",
-            feature = "static-linking"
-        ))
+        not(any(feature = "dynamic-loading", feature = "static-linking"))
     ))]
     println!("cargo:rustc-cfg=feature=\"dynamic-loading\"");
 
@@ -145,9 +138,6 @@ fn main() {
         let (major, minor) = cutensor_version_from_build_system();
         println!("cargo:rustc-cfg=feature=\"cutensor-{major:02}{minor:03}\"");
     }
-
-    #[cfg(feature = "dynamic-linking")]
-    dynamic_linking(major, minor);
 
     #[cfg(feature = "static-linking")]
     static_linking(major, minor);

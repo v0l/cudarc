@@ -75,7 +75,12 @@ cuda-13030 = []
 
 fallback-dynamic-loading = []
 dynamic-loading = []
-dynamic-linking = []
+# Fork: `dynamic-linking` loads the CUDA libraries at run time instead of
+# naming them in the binary's import table, so one build starts on a machine
+# with no NVIDIA driver and reports no CUDA device. candle hard-codes this
+# feature, which is why it is redefined here rather than switched by the
+# dependent. See https://github.com/v0l/waveshark.
+dynamic-linking = ["fallback-dynamic-loading"]
 static-linking = []
 
 driver = []
